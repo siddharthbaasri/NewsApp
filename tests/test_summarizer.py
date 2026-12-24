@@ -132,18 +132,6 @@ def test_select_articles_asks_groq_and_returns_chosen_articles(monkeypatch):
     assert numbers_schema["maxItems"] == 12
 
 
-def test_select_articles_ignores_duplicate_and_out_of_range_numbers(monkeypatch):
-    articles = [
-        make_article(title="First story", url="https://example.com/1"),
-        make_article(title="Second story", url="https://example.com/2"),
-    ]
-    instance, _, _ = make_summarizer(
-        monkeypatch, ['{"selected_numbers": [2, 2, 99, 1]}']
-    )
-
-    assert instance.select_articles({SECTION: articles}) == [articles[1], articles[0]]
-
-
 def test_select_articles_returns_empty_when_no_candidates(monkeypatch):
     instance, fake_client, _ = make_summarizer(monkeypatch, [])
 

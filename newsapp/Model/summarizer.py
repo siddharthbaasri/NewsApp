@@ -163,8 +163,10 @@ class GroqSummarizer:
             return []
 
         selected_articles = []
+        seen_numbers = set()
         for number in result.selected_numbers:
-            if 1 <= number <= len(candidates):
+            if 1 <= number <= len(candidates) and number not in seen_numbers:
+                seen_numbers.add(number)
                 selected_articles.append(candidates[number - 1])
         return selected_articles
 
