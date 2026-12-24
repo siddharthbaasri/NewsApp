@@ -1,0 +1,11 @@
+# Python and tool caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local secrets (used in later parts)
+.env
+
+# macOS files
+.DS_Store
